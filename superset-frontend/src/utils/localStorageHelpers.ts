@@ -56,6 +56,8 @@ export enum LocalStorageKeys {
   DashboardExploreContext = 'dashboard__explore_context',
   DashboardEditorShowOnlyMyCharts = 'dashboard__editor_show_only_my_charts',
   CommonResizableSidebarWidths = 'common__resizable_sidebar_widths',
+  ForgeApiUrl = 'forge__api_url',
+  ForgeJwtToken = 'forge__jwt_token',
 }
 
 export type LocalStorageValues = {
@@ -76,6 +78,8 @@ export type LocalStorageValues = {
   dashboard__explore_context: Record<string, DashboardContextForExplore>;
   dashboard__editor_show_only_my_charts: boolean;
   common__resizable_sidebar_widths: Record<string, number>;
+  forge__api_url: string;
+  forge__jwt_token: string;
 };
 
 /*

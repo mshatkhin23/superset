@@ -86,6 +86,7 @@ import { StreamingExportModal } from 'src/components/StreamingExportModal';
 import { useStreamingExport } from 'src/components/StreamingExportModal/useStreamingExport';
 import { useConfirmModal } from 'src/hooks/useConfirmModal';
 import { makeUrl } from 'src/utils/pathUtils';
+import { ExportForgeDatasetModal } from 'src/SqlLab/components/ExportForgeDatasetModal';
 import ExploreCtasResultsButton from '../ExploreCtasResultsButton';
 import ExploreResultsButton from '../ExploreResultsButton';
 import HighlightedSql from '../HighlightedSql';
@@ -217,6 +218,7 @@ const ResultSet = ({
   const [cachedData, setCachedData] = useState<Record<string, unknown>[]>([]);
   const [showSaveDatasetModal, setShowSaveDatasetModal] = useState(false);
   const [showStreamingModal, setShowStreamingModal] = useState(false);
+  const [showForgeExportModal, setShowForgeExportModal] = useState(false);
   const orderedColumnKeys = useMemo(
     () => query.results?.columns?.map(col => col.column_name) ?? EMPTY,
     [query.results?.columns],
@@ -426,6 +428,18 @@ const ResultSet = ({
               }}
             />
           )}
+          {csv && canExportData && (
+            <Button
+              buttonSize="small"
+              variant="text"
+              color="primary"
+              icon={<Icons.ExportOutlined iconSize="m" />}
+              tooltip={t('Export to Forge Dataset')}
+              aria-label={t('Export to Forge Dataset')}
+              data-test="export-forge-button"
+              onClick={() => setShowForgeExportModal(true)}
+            />
+          )}
           {canExportData && (
             <CopyToClipboard
               text={prepareCopyToClipboardTabularData(
@@ -464,6 +478,12 @@ const ResultSet = ({
               'Save this query as a virtual dataset to continue exploring',
             )}
             datasource={datasource}
+          />
+          <ExportForgeDatasetModal
+            visible={showForgeExportModal}
+            onHide={() => setShowForgeExportModal(false)}
+            columns={query.results?.columns ?? []}
+            data={data ?? []}
           />
           <PanelToolbar
             viewId={ViewContribution.Results}
